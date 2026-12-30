@@ -1,0 +1,24 @@
+id,feature,steps,expected
+T01,Startup,Run .venv/bin/python app.py,Window opens with a preview of https://github.com
+T02,Live preview,Type in the Content box,Preview and byte counter update without pressing anything
+T03,Empty text,Delete all text,Preview shows a hint and Export is disabled
+T04,Too much text,Paste more than 1273 characters at High,Counter turns red; preview explains; Export is disabled
+T05,Module shapes,Pick each Module shape,Preview changes to that shape and still scans
+T06,Gradients,Pick each gradient Fill and two dark colors,Gradient runs in the named direction and still scans
+T07,Low contrast,Set Primary to a pale yellow,Warning appears under the preview
+T08,Logo,Choose a logo image,Logo appears centered with a clear ring; the code still scans
+T09,Bad logo file,Choose a text file as the logo,Error dialog; app keeps running; traceback in logs/qr_designer.log
+T10,Logo limit,Set error correction to Low with a logo at 40%,Status line says the logo was limited
+T11,Logo colors,Tick Take colors from the logo,Primary and Secondary follow the logo and are locked
+T12,Export,Press Ctrl+S and save as PNG then JPEG,Both files open at the size shown under the preview and scan
+T13,Small window,Shrink the window to its minimum,Settings scroll and Export stays visible
+T14,Command line,Run python3 QR_GEN.py,output/habitify_dynamic_gradient_qr.png is written and scans
+T15,Command line without logo,Point CLI_LOGO at a missing file and run QR_GEN.py,Clear error message and exit code 1
+T16,Wi-Fi code,Choose Wi-Fi and fill in a real network then scan with a phone,Phone offers to join the network
+T17,Contact and email,Fill in each form and scan,Phone offers to add the contact or write the email
+T18,SVG,Set Format to SVG and export,File opens in a browser and scans
+T19,Transparency,Tick Transparent background and export PNG,Background is see-through
+T20,Clipboard,Press Ctrl+Shift+C and paste into a chat,The code is pasted as an image
+T21,Presets,Save a look; change it; load it; delete it,Look is restored; delete asks first
+T22,Restore,Change the look; close and reopen,Same look; content is back to the default
+T23,App menu,Open QR Code Designer from the app menu,Window opens with its icon

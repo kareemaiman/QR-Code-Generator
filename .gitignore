@@ -6,3 +6,10 @@ __pycache__/
 *.jpg
 *.jpeg
 *.webp
+dev_plan.md
+habitify logo.webp
+habitify_dynamic_gradient_qr.png
+habitify_instagram_style_qr.png
+logs/
+.venv/
+output/

@@ -6,67 +6,79 @@ A highly-customizable, modern, dark-themed QR Code Generator built in Python. Th
 
 ## ✨ Features
 
-- **Modern Graphical User Interface (GUI)**: Clean, interactive dark-themed layout built with `tkinter` and styled to modern UI standards.
-- **Dynamic Live Preview**: See modifications in real-time on the canvas before exporting.
-- **Advanced Module Shapes**: Choose module styles such as `Rounded`, `Circle`, `Square`, `Gapped Square`, `Vertical Bars`, or `Horizontal Bars`.
-- **Flexible Color Modes**:
-  - Solid fill colors.
-  - Multi-directional gradients: `Radial`, `Square`, `Horizontal`, and `Vertical` gradients.
-- **Smart Logo Overlay**:
-  - Upload custom logo images to center inside the QR code.
-  - **Dynamic Scaling & Capping**: Automatically prevents the logo size from exceeding the error correction threshold to ensure the QR remains 100% readable.
-  - **Extra Buffer Margin**: Clears a clean circle buffer with extra space around the logo so it never touches the module squares.
-- **Auto-Extract Dominant Colors**: Scans your uploaded logo and extracts either 1 color (for solid fills) or the top 2 vibrant colors (for gradient directions) automatically.
-- **Live Character Limits & Counters**: Displays text length bounds for all error correction levels (Low, Medium, Quartile, High) and colors the indicator red if text exceeds limits.
-- **Export Control**: Save your design locally in high-definition formats (PNG, JPEG).
+- **Live preview** in a dark interface; no refresh button.
+- **Content templates:** text or link, Wi-Fi, contact card and email.
+- **Six module shapes**, solid or gradient fills, transparent background.
+- **Center logo** with a clean cut-out, automatically limited so the code still scans.
+- **Export** to PNG, SVG or JPEG from 512 to 4096 px, or copy straight to the clipboard.
+- **Presets:** save named looks; the last look is restored on startup. Content and Wi-Fi passwords are never saved.
 
 ---
 
 ## 🛠️ Installation
 
-Ensure you have Python 3 installed. Clone the repository and install the dependencies:
+Needs Python 3.10+ with Tkinter.
 
 ```bash
-# Clone the repository
 git clone https://github.com/kareemaiman/QR-Code-Generator.git
 cd QR-Code-Generator
-
-# Install required packages
-pip install qrcode pillow
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
+
+To add it to your Linux app menu:
+
+```bash
+.venv/bin/python scripts/install_launcher.py
+```
+
+Copying to the clipboard needs `wl-clipboard` (Wayland) or `xclip` (X11).
 
 ---
 
 ## 🚀 How to Run
 
-Launch the graphical designer interface by running the following command:
-
 ```bash
-python app.py
+.venv/bin/python app.py
 ```
+
+`.venv/bin/python QR_GEN.py` writes the preset logo code (URL and logo are set in `qr_designer/config.py`) to `output/`.
 
 ---
 
-## 🎨 Controls & Usage Guide
+## 🧪 Tests
 
-1. **Content to Encode**: Type or paste any text or URL. Watch the character counter update dynamically (e.g. `100/1273`).
-2. **Error Correction Level**:
-   - **Low (7%)**: Encodes up to 2953 characters (best for large text).
-   - **Medium (15%)**: Encodes up to 2331 characters.
-   - **Quartile (25%)**: Encodes up to 1663 characters.
-   - **High (30%)**: Encodes up to 1273 characters (recommended when overlaying center logos).
-3. **Design Styling**: Select module drawers, select gradient/solid fills, and open color pickers to customize your background and code colors.
-4. **Logo Overlay**: Check the "Enable Center Logo" option, select a logo image, and adjust the scaling slider. If "Auto-extract colors" is enabled, the QR code gradients will automatically match your logo's dominant palette.
-5. **Save**: Click "Export / Save QR Code" to export the generated output as an image.
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m unittest
+```
+
+The tests decode generated codes with `zxing-cpp`. SVG checks also need ImageMagick or `rsvg-convert`.
 
 ---
 
 ## 📦 Project Structure
 
-- `app.py`: Main GUI application entry point.
-- `QR_GEN.py`: Original CLI-based implementation.
-- `dev_rules.md`: Developer guidelines for styling and architecture.
-- `code_wiki.md`: Code wiki documenting file structure, functions, classes, and libraries.
+```
+qr-code-generator/
+├── app.py, QR_GEN.py     # Short launchers: window and command line
+├── qr_designer/
+│   ├── config.py         # All paths, defaults, colors and tunables
+│   ├── log_setup.py
+│   ├── cli.py
+│   ├── core/             # QR logic, never imports Tkinter
+│   │   ├── design.py, encode.py, render.py, svg.py, export.py
+│   │   ├── logo.py, colors.py, templates.py
+│   │   └── store.py, clipboard.py
+│   └── ui/               # Tkinter window, panels, theme
+├── scripts/              # parse_functions.py, install_launcher.py
+├── tests/                # unittest suite, including decode checks
+├── assets/               # Icon and logo
+├── output/               # Generated codes (not in git)
+└── archive/              # Deprecated code
+```
+
+Also at the root: `project_plan.md`, `dev_rules.md`, `code_wiki.md`, `functions.md`, `manual_tests.csv`.
 
 ---
 
